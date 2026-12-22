@@ -1,13 +1,24 @@
 {
-  "name": "DS_MetalsLatest_REST",
-  "properties": {
-    "type": "RestResource",
-    "linkedServiceName": {
-      "referenceName": "REPLACE_WITH_REST_LINKED_SERVICE",
-      "type": "LinkedServiceReference"
+    "name": "DS_MetalsLatest_REST",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "LS_MetalsDev_REST",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {
+            "pApiKey": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "type": "RestResource",
+        "typeProperties": {
+            "relativeUrl": {
+                "value": "@concat('latest?api_key=',dataset().pApiKey,'&currency=USD&unit=mt')",
+                "type": "Expression"
+            }
+        },
+        "schema": []
     },
-    "typeProperties": {
-      "relativeUrl": "latest"
-    }
-  }
+    "type": "Microsoft.DataFactory/factories/datasets"
 }
