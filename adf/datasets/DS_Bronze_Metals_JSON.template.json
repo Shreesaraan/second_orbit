@@ -1,21 +1,24 @@
 {
-  "name": "DS_Bronze_Metals_JSON",
-  "properties": {
-    "type": "Json",
-    "linkedServiceName": {
-      "referenceName": "LS_second_orbit_electronics",
-      "type": "LinkedServiceReference"
-    },
-    "typeProperties": {
-      "location": {
-        "type": "AzureBlobFSLocation",
-        "fileSystem": "bronze",
-        "folderPath": {
-          "value": "@concat('api/metals_dev/load_date=',formatDateTime(utcnow(),'yyyy-MM-dd'))",
-          "type": "Expression"
+    "name": "DS_Bronze_Metals_JSON",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "LS_second_orbit_electronics",
+            "type": "LinkedServiceReference"
         },
-        "fileName": "metals_latest.json"
-      }
-    }
-  }
+        "annotations": [],
+        "type": "Json",
+        "typeProperties": {
+            "location": {
+                "type": "AzureBlobFSLocation",
+                "fileName": "metals_latest.json",
+                "folderPath": {
+                    "value": "@concat('api/metals_dev/load_date=',formatDateTime(utcnow(),'yyyy-MM-dd'))",
+                    "type": "Expression"
+                },
+                "fileSystem": "bronze"
+            }
+        },
+        "schema": {}
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
 }
