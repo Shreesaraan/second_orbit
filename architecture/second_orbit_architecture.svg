@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1732" height="692" viewBox="0 0 1732 692" role="img" aria-labelledby="title desc">
+<title id="title">Second Orbit Electronics analytics architecture</title>
+<desc id="desc">Intake files, Azure SQL and Metals.Dev flow through Azure Data Factory into ADLS Bronze. Databricks transforms Bronze to Silver and Silver to Gold. Power BI reads Gold. Dashed lines show orchestration.</desc>
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#147e83"/></marker>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity=".09"/></pattern>
+</defs>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1732" height="692" rx="0" fill="#f3f6f8" stroke="none" />
+<g transform="translate(0 -148)">
+<text x="36" y="194" font-size="15" fill="#147e83" font-weight="700" text-anchor="start" letter-spacing="1.2">01</text>
+<text x="72" y="194" font-size="20" fill="#19344a" font-weight="700" text-anchor="start" >Sources</text>
+<text x="36" y="219" font-size="15" fill="#526a7b" font-weight="400" text-anchor="start" >Operational inputs</text>
+<text x="288" y="194" font-size="15" fill="#147e83" font-weight="700" text-anchor="start" letter-spacing="1.2">02</text>
+<text x="324" y="194" font-size="20" fill="#19344a" font-weight="700" text-anchor="start" >Orchestrate</text>
+<text x="288" y="219" font-size="15" fill="#526a7b" font-weight="400" text-anchor="start" >Ingest and schedule</text>
+<text x="520" y="194" font-size="15" fill="#147e83" font-weight="700" text-anchor="start" letter-spacing="1.2">03</text>
+<text x="556" y="194" font-size="20" fill="#19344a" font-weight="700" text-anchor="start" >Lake and compute</text>
+<text x="520" y="219" font-size="15" fill="#526a7b" font-weight="400" text-anchor="start" >Medallion processing in ADLS Gen2 and Azure Databricks</text>
+<text x="1567" y="194" font-size="15" fill="#147e83" font-weight="700" text-anchor="start" letter-spacing="1.2">04</text>
+<text x="1603" y="194" font-size="20" fill="#19344a" font-weight="700" text-anchor="start" >Serve</text>
+<text x="1567" y="219" font-size="15" fill="#526a7b" font-weight="400" text-anchor="start" >Reporting layer</text>
+<path d="M383 354V260H1240V354" fill="none" stroke="#62859a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M815 260V354" fill="none" stroke="#62859a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<circle cx="815" cy="260" r="4" fill="#62859a"/>
+<circle cx="1240" cy="260" r="4" fill="#62859a"/>
+<rect x="552" y="246" width="165" height="28" rx="12" fill="#f3f6f8" stroke="none" />
+<text x="634" y="265" font-size="14" fill="#526a7b" font-weight="600" text-anchor="middle" >Job orchestration</text>
+<rect x="36" y="291" width="206" height="90" rx="14" fill="#ffffff" stroke="#d6e1e7" />
+<rect x="48" y="313" width="44" height="44" rx="11" fill="#e6f2f1" stroke="none" />
+<g transform="translate(56 321) scale(0.8)" fill="none" stroke="#147e83" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h15l8 8v21H8z M23 3v9h8 M13 18h13 M13 23h13 M13 28h9"/></g>
+<text x="102" y="330" font-size="17" fill="#19344a" font-weight="700" text-anchor="start" >Intake files</text>
+<text x="102" y="352" font-size="13" fill="#526a7b" font-weight="400" text-anchor="start" >Landing · event</text>
+<rect x="36" y="398" width="206" height="90" rx="14" fill="#ffffff" stroke="#d6e1e7" />
+<rect x="48" y="420" width="44" height="44" rx="11" fill="#e6f2f1" stroke="none" />
+<g transform="translate(56 428) scale(0.8)" fill="none" stroke="#147e83" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="18" cy="8" rx="13" ry="5"/><path d="M5 8v19c0 7 26 7 26 0V8 M5 17c0 7 26 7 26 0"/></g>
+<text x="102" y="437" font-size="17" fill="#19344a" font-weight="700" text-anchor="start" >Azure SQL</text>
+<text x="102" y="459" font-size="13" fill="#526a7b" font-weight="400" text-anchor="start" >Tables · daily</text>
+<rect x="36" y="505" width="206" height="90" rx="14" fill="#ffffff" stroke="#d6e1e7" />
+<rect x="48" y="527" width="44" height="44" rx="11" fill="#e6f2f1" stroke="none" />
+<g transform="translate(56 535) scale(0.8)" fill="none" stroke="#147e83" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7 5 18l8 11 M23 7l8 11-8 11 M20 5l-5 26"/></g>
+<text x="102" y="544" font-size="17" fill="#19344a" font-weight="700" text-anchor="start" >Metals.Dev</text>
+<text x="102" y="566" font-size="13" fill="#526a7b" font-weight="400" text-anchor="start" >API · daily</text>
+<path d="M242 336H263V550H242" fill="none" stroke="#147e83" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M242 443H288" fill="none" stroke="#147e83" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M478 444H520" fill="none" stroke="#147e83" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M685 444H727" fill="none" stroke="#147e83" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M903 444H945" fill="none" stroke="#147e83" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1110 444H1152" fill="none" stroke="#147e83" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1328 444H1370" fill="none" stroke="#147e83" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1525 444H1567" fill="none" stroke="#147e83" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="288" y="354" width="190" height="180" rx="17" fill="#17324d" stroke="#17324d" stroke-width="1.5"/>
+<rect x="302" y="369" width="44" height="44" rx="11" fill="#28506c" stroke="none" />
+<g transform="translate(307 374) scale(0.92)" fill="none" stroke="#9ddfd7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="10" height="9" rx="2"/><rect x="23" y="4" width="10" height="9" rx="2"/><rect x="13" y="24" width="10" height="9" rx="2"/><path d="M8 13v5h20v-5 M18 18v6"/></g>
+<text x="302" y="453" font-size="20" fill="#ffffff" font-weight="700" text-anchor="start" >Azure Data Factory</text>
+<text x="302" y="478" font-size="15" fill="#c7dbe5" font-weight="600" text-anchor="start" >Orchestration</text>
+<text x="302" y="507" font-size="13" fill="#c7dbe5" font-weight="400" text-anchor="start" >Copy and trigger</text>
+<rect x="520" y="354" width="165" height="180" rx="17" fill="#f8ede2" stroke="#ddb992" stroke-width="1.5"/>
+<rect x="534" y="369" width="44" height="44" rx="11" fill="#ffffff" stroke="none" />
+<g transform="translate(539 374) scale(0.92)" fill="none" stroke="#a56428" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 18 4l15 8-15 8z M3 19l15 8 15-8 M3 26l15 8 15-8"/></g>
+<text x="534" y="453" font-size="20" fill="#19344a" font-weight="700" text-anchor="start" >Bronze</text>
+<text x="534" y="478" font-size="15" fill="#526a7b" font-weight="600" text-anchor="start" >ADLS Gen2</text>
+<text x="534" y="507" font-size="13" fill="#526a7b" font-weight="400" text-anchor="start" >Raw snapshots</text>
+<rect x="727" y="354" width="176" height="180" rx="17" fill="#ffffff" stroke="#a8d3cf" stroke-width="1.5"/>
+<rect x="741" y="369" width="44" height="44" rx="11" fill="#ffffff" stroke="none" />
+<g transform="translate(746 374) scale(0.92)" fill="none" stroke="#147e83" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 14-8 14 8-14 8z M4 19l14 8 14-8 M4 25l14 8 14-8 M11 9l14 8 M18 5l-3 8 9 5"/></g>
+<text x="741" y="453" font-size="20" fill="#19344a" font-weight="700" text-anchor="start" >Databricks</text>
+<text x="741" y="478" font-size="15" fill="#526a7b" font-weight="600" text-anchor="start" >Notebook 01</text>
+<text x="741" y="507" font-size="13" fill="#526a7b" font-weight="400" text-anchor="start" >Clean and validate</text>
+<rect x="945" y="354" width="165" height="180" rx="17" fill="#e8eef3" stroke="#b6c7d3" stroke-width="1.5"/>
+<rect x="959" y="369" width="44" height="44" rx="11" fill="#ffffff" stroke="none" />
+<g transform="translate(964 374) scale(0.92)" fill="none" stroke="#526e84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 18 4l15 8-15 8z M3 19l15 8 15-8 M3 26l15 8 15-8"/></g>
+<text x="959" y="453" font-size="20" fill="#19344a" font-weight="700" text-anchor="start" >Silver</text>
+<text x="959" y="478" font-size="15" fill="#526a7b" font-weight="600" text-anchor="start" >ADLS Gen2</text>
+<text x="959" y="507" font-size="13" fill="#526a7b" font-weight="400" text-anchor="start" >Validated Delta</text>
+<rect x="1152" y="354" width="176" height="180" rx="17" fill="#ffffff" stroke="#a8d3cf" stroke-width="1.5"/>
+<rect x="1166" y="369" width="44" height="44" rx="11" fill="#ffffff" stroke="none" />
+<g transform="translate(1171 374) scale(0.92)" fill="none" stroke="#147e83" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 14-8 14 8-14 8z M4 19l14 8 14-8 M4 25l14 8 14-8 M11 9l14 8 M18 5l-3 8 9 5"/></g>
+<text x="1166" y="453" font-size="20" fill="#19344a" font-weight="700" text-anchor="start" >Databricks</text>
+<text x="1166" y="478" font-size="15" fill="#526a7b" font-weight="600" text-anchor="start" >Notebook 02</text>
+<text x="1166" y="507" font-size="13" fill="#526a7b" font-weight="400" text-anchor="start" >Aggregate</text>
+<rect x="1370" y="354" width="155" height="180" rx="17" fill="#fff3d5" stroke="#e3c36e" stroke-width="1.5"/>
+<rect x="1384" y="369" width="44" height="44" rx="11" fill="#ffffff" stroke="none" />
+<g transform="translate(1389 374) scale(0.92)" fill="none" stroke="#916500" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 18 4l15 8-15 8z M3 19l15 8 15-8 M3 26l15 8 15-8"/></g>
+<text x="1384" y="453" font-size="20" fill="#19344a" font-weight="700" text-anchor="start" >Gold</text>
+<text x="1384" y="478" font-size="15" fill="#526a7b" font-weight="600" text-anchor="start" >ADLS Gen2</text>
+<text x="1384" y="507" font-size="13" fill="#526a7b" font-weight="400" text-anchor="start" >Reporting Delta</text>
+<rect x="1567" y="354" width="130" height="180" rx="17" fill="#17324d" stroke="#17324d" stroke-width="1.5"/>
+<rect x="1581" y="369" width="44" height="44" rx="11" fill="#28506c" stroke="none" />
+<g transform="translate(1586 374) scale(0.92)" fill="none" stroke="#f5d575" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 31h27 M9 27V17h5v10 M17 27V9h5v18 M25 27V4h5v23"/></g>
+<text x="1581" y="453" font-size="20" fill="#ffffff" font-weight="700" text-anchor="start" >Power BI</text>
+<text x="1581" y="478" font-size="15" fill="#c7dbe5" font-weight="600" text-anchor="start" >Reports</text>
+<text x="1581" y="507" font-size="13" fill="#c7dbe5" font-weight="400" text-anchor="start" >Gold tables</text>
+<text x="602" y="559" font-size="13" fill="#526a7b" font-weight="500" text-anchor="middle" >Raw files</text>
+<text x="1027" y="559" font-size="13" fill="#526a7b" font-weight="500" text-anchor="middle" >Curated tables</text>
+<text x="1447" y="559" font-size="13" fill="#526a7b" font-weight="500" text-anchor="middle" >Serving tables</text>
+<rect x="36" y="650" width="1661" height="151" rx="18" fill="#ffffff" stroke="#d6e1e7" />
+<text x="58" y="681" font-size="13" fill="#147e83" font-weight="700" text-anchor="start" letter-spacing="1.5">FLOW NOTES</text>
+<path d="M58 716H105" fill="none" stroke="#147e83" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="119" y="721" font-size="16" fill="#19344a" font-weight="600" text-anchor="start" >Data movement</text>
+<path d="M58 755H105" fill="none" stroke="#62859a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="119" y="760" font-size="16" fill="#19344a" font-weight="600" text-anchor="start" >Job orchestration</text>
+<path d="M370 675V778" fill="none" stroke="#d6e1e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="394" y="708" font-size="18" fill="#19344a" font-weight="700" text-anchor="start" >Ingestion cadence</text>
+<text x="394" y="734" font-size="16" fill="#526a7b" font-weight="400" text-anchor="start" >Intake uses a file event. SQL and metal prices</text>
+<text x="394" y="757" font-size="16" fill="#526a7b" font-weight="400" text-anchor="start" >are scheduled daily.</text>
+<path d="M840 675V778" fill="none" stroke="#d6e1e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="864" y="708" font-size="18" fill="#19344a" font-weight="700" text-anchor="start" >Storage and processing</text>
+<text x="864" y="734" font-size="16" fill="#526a7b" font-weight="400" text-anchor="start" >Databricks reads retained Bronze data and</text>
+<text x="864" y="757" font-size="16" fill="#526a7b" font-weight="400" text-anchor="start" >writes Silver and Gold Delta tables.</text>
+<path d="M1320 675V778" fill="none" stroke="#d6e1e7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1344" y="708" font-size="18" fill="#19344a" font-weight="700" text-anchor="start" >Reporting</text>
+<text x="1344" y="734" font-size="16" fill="#526a7b" font-weight="400" text-anchor="start" >Power BI reads Gold tables</text>
+<text x="1344" y="757" font-size="16" fill="#526a7b" font-weight="400" text-anchor="start" >for operational analytics.</text>
+</g></g></svg>
