@@ -1,14 +1,58 @@
 {
-  "name": "DS_DeviceInspection_SQL",
-  "properties": {
-    "type": "AzureSqlTable",
-    "linkedServiceName": {
-      "referenceName": "LS_SecondOrbit_SQL",
-      "type": "LinkedServiceReference"
+    "name": "DS_DeviceInspection_SQL",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "LS_SecondOrbit_SQL",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [
+            {
+                "name": "inspection_id",
+                "type": "varchar"
+            },
+            {
+                "name": "device_id",
+                "type": "varchar"
+            },
+            {
+                "name": "inspected_at",
+                "type": "datetime2",
+                "scale": 0
+            },
+            {
+                "name": "inspector_id",
+                "type": "varchar"
+            },
+            {
+                "name": "diagnosis_code",
+                "type": "varchar"
+            },
+            {
+                "name": "repairable_flag",
+                "type": "bit"
+            },
+            {
+                "name": "estimated_repair_cost",
+                "type": "decimal",
+                "precision": 10,
+                "scale": 2
+            },
+            {
+                "name": "inspection_notes",
+                "type": "varchar"
+            },
+            {
+                "name": "updated_at",
+                "type": "datetime2",
+                "scale": 0
+            }
+        ],
+        "typeProperties": {
+            "schema": "dbo",
+            "table": "device_inspection"
+        }
     },
-    "typeProperties": {
-      "schema": "dbo",
-      "table": "device_inspection"
-    }
-  }
+    "type": "Microsoft.DataFactory/factories/datasets"
 }
