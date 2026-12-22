@@ -1,7 +1,7 @@
 {
   "name": "PL_IntakeManifest_OnFile",
   "properties": {
-    "description": "Portfolio template for copying an intake CSV from Landing to Bronze. Compare with the published ADF definition.",
+    "description": "Pipeline for copying an intake CSV from Landing to Bronze.",
     "parameters": {
       "pFileName": { "type": "String" }
     },
