@@ -1,80 +1,645 @@
 {
-  "name": "PL_Scheduled_SQL_API_Daily",
-  "properties": {
-    "description": "Portfolio template. Replace the API and Databricks activities with the published ADF definitions before deployment. The API credential retrieval activity is intentionally omitted.",
-    "activities": [
-      {
-        "name": "Copy_DeviceInspection",
-        "type": "Copy",
-        "dependsOn": [],
-        "policy": { "retry": 2, "retryIntervalInSeconds": 120 },
-        "typeProperties": {
-          "source": { "type": "AzureSqlSource" },
-          "sink": { "type": "ParquetSink", "storeSettings": { "type": "AzureBlobFSWriteSettings" } },
-          "enableStaging": false
-        },
-        "inputs": [{ "referenceName": "DS_DeviceInspection_SQL", "type": "DatasetReference" }],
-        "outputs": [{
-          "referenceName": "DS_Bronze_SQL_Parquet",
-          "type": "DatasetReference",
-          "parameters": { "pEntityName": "device_inspection" }
-        }]
-      },
-      {
-        "name": "Copy_WorkOrder",
-        "type": "Copy",
-        "dependsOn": [{ "activity": "Copy_DeviceInspection", "dependencyConditions": ["Succeeded"] }],
-        "policy": { "retry": 2, "retryIntervalInSeconds": 120 },
-        "typeProperties": {
-          "source": { "type": "AzureSqlSource" },
-          "sink": { "type": "ParquetSink", "storeSettings": { "type": "AzureBlobFSWriteSettings" } },
-          "enableStaging": false
-        },
-        "inputs": [{ "referenceName": "DS_WorkOrder_SQL", "type": "DatasetReference" }],
-        "outputs": [{
-          "referenceName": "DS_Bronze_SQL_Parquet",
-          "type": "DatasetReference",
-          "parameters": { "pEntityName": "work_order" }
-        }]
-      },
-      {
-        "name": "Copy_RecoveredPart",
-        "type": "Copy",
-        "dependsOn": [{ "activity": "Copy_WorkOrder", "dependencyConditions": ["Succeeded"] }],
-        "policy": { "retry": 2, "retryIntervalInSeconds": 120 },
-        "typeProperties": {
-          "source": { "type": "AzureSqlSource" },
-          "sink": { "type": "ParquetSink", "storeSettings": { "type": "AzureBlobFSWriteSettings" } },
-          "enableStaging": false
-        },
-        "inputs": [{ "referenceName": "DS_RecoveredPart_SQL", "type": "DatasetReference" }],
-        "outputs": [{
-          "referenceName": "DS_Bronze_SQL_Parquet",
-          "type": "DatasetReference",
-          "parameters": { "pEntityName": "recovered_part" }
-        }]
-      },
-      {
-        "name": "Copy_MetalsLatest",
-        "type": "Copy",
-        "description": "Placeholder. Replace with the exported API copy activity and its dependencies.",
-        "dependsOn": [{ "activity": "Copy_RecoveredPart", "dependencyConditions": ["Succeeded"] }],
-        "typeProperties": {
-          "source": { "type": "RestSource" },
-          "sink": { "type": "JsonSink", "storeSettings": { "type": "AzureBlobFSWriteSettings" } },
-          "enableStaging": false
-        },
-        "inputs": [{ "referenceName": "DS_MetalsLatest_REST", "type": "DatasetReference" }],
-        "outputs": [{ "referenceName": "DS_Bronze_Metals_JSON", "type": "DatasetReference" }]
-      },
-      {
-        "name": "Run_SecondOrbit_Medallion",
-        "type": "DatabricksJob",
-        "description": "Placeholder. Replace with the exported Databricks Job activity.",
-        "dependsOn": [{ "activity": "Copy_MetalsLatest", "dependencyConditions": ["Succeeded"] }],
-        "linkedServiceName": { "referenceName": "REPLACE_WITH_EXPORTED_LINKED_SERVICE", "type": "LinkedServiceReference" },
-        "typeProperties": { "jobID": "REPLACE_WITH_JOB_ID" }
-      }
-    ]
-  }
+    "name": "PL_Scheduled_SQL_API_Daily",
+    "properties": {
+        "activities": [
+            {
+                "name": "Copy_DeviceInspection",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 120,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "queryTimeout": "02:00:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "ParquetSink",
+                        "storeSettings": {
+                            "type": "AzureBlobFSWriteSettings"
+                        },
+                        "formatSettings": {
+                            "type": "ParquetWriteSettings"
+                        }
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "inspection_id",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "inspection_id",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "device_id",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "device_id",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "inspected_at",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                },
+                                "sink": {
+                                    "name": "inspected_at",
+                                    "type": "DateTime",
+                                    "physicalType": "INT_96"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "inspector_id",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "inspector_id",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "diagnosis_code",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "diagnosis_code",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "repairable_flag",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                },
+                                "sink": {
+                                    "name": "repairable_flag",
+                                    "type": "Boolean",
+                                    "physicalType": "BOOLEAN"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "estimated_repair_cost",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 10
+                                },
+                                "sink": {
+                                    "name": "estimated_repair_cost",
+                                    "type": "Decimal",
+                                    "physicalType": "DECIMAL"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "inspection_notes",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "inspection_notes",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "updated_at",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                },
+                                "sink": {
+                                    "name": "updated_at",
+                                    "type": "DateTime",
+                                    "physicalType": "INT_96"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "DS_DeviceInspection_SQL",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "DS_Bronze_SQL_Parquet",
+                        "type": "DatasetReference",
+                        "parameters": {
+                            "pEntityName": "device_inspection"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Copy_WorkOrder",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "Copy_DeviceInspection",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 1,
+                    "retryIntervalInSeconds": 120,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "queryTimeout": "02:00:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "ParquetSink",
+                        "storeSettings": {
+                            "type": "AzureBlobFSWriteSettings"
+                        },
+                        "formatSettings": {
+                            "type": "ParquetWriteSettings"
+                        }
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "work_order_id",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "work_order_id",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "device_id",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "device_id",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "technician_id",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "technician_id",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "work_order_status",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "work_order_status",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "opened_at",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                },
+                                "sink": {
+                                    "name": "opened_at",
+                                    "type": "DateTime",
+                                    "physicalType": "INT_96"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "completed_at",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                },
+                                "sink": {
+                                    "name": "completed_at",
+                                    "type": "DateTime",
+                                    "physicalType": "INT_96"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "repair_cost",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 10
+                                },
+                                "sink": {
+                                    "name": "repair_cost",
+                                    "type": "Decimal",
+                                    "physicalType": "DECIMAL"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "final_outcome",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "final_outcome",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "updated_at",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                },
+                                "sink": {
+                                    "name": "updated_at",
+                                    "type": "DateTime",
+                                    "physicalType": "INT_96"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "DS_WorkOrder_SQL",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "DS_Bronze_SQL_Parquet",
+                        "type": "DatasetReference",
+                        "parameters": {
+                            "pEntityName": "work_order"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Copy_RecoveredPart",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "Copy_WorkOrder",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 1,
+                    "retryIntervalInSeconds": 120,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "queryTimeout": "02:00:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "ParquetSink",
+                        "storeSettings": {
+                            "type": "AzureBlobFSWriteSettings"
+                        },
+                        "formatSettings": {
+                            "type": "ParquetWriteSettings"
+                        }
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "recovered_part_id",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "recovered_part_id",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "device_id",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "device_id",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "work_order_id",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "work_order_id",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "part_type",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "part_type",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "part_condition",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "part_condition",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "material_code",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "material_code",
+                                    "type": "String",
+                                    "physicalType": "UTF8"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "quantity",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "quantity",
+                                    "type": "Int32",
+                                    "physicalType": "INT_32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "weight_kg",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 3,
+                                    "precision": 10
+                                },
+                                "sink": {
+                                    "name": "weight_kg",
+                                    "type": "Decimal",
+                                    "physicalType": "DECIMAL"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "recovered_at",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                },
+                                "sink": {
+                                    "name": "recovered_at",
+                                    "type": "DateTime",
+                                    "physicalType": "INT_96"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "updated_at",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                },
+                                "sink": {
+                                    "name": "updated_at",
+                                    "type": "DateTime",
+                                    "physicalType": "INT_96"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "DS_RecoveredPart_SQL",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "DS_Bronze_SQL_Parquet",
+                        "type": "DatasetReference",
+                        "parameters": {
+                            "pEntityName": "recovered_part"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "GetMetalsApiKey",
+                "type": "WebActivity",
+                "dependsOn": [
+                    {
+                        "activity": "Copy_RecoveredPart",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "method": "GET",
+                    "url": "https://secondorbit.vault.azure.net/secrets/MetalsDevApiKey?api-version=7.5",
+                    "authentication": {
+                        "type": "MSI",
+                        "resource": "https://vault.azure.net"
+                    }
+                }
+            },
+            {
+                "name": "Copy_MetalsLatest",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "GetMetalsApiKey",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": true
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "RestSource",
+                        "httpRequestTimeout": "00:01:40",
+                        "requestInterval": "00.00:00:00.010",
+                        "requestMethod": "GET",
+                        "paginationRules": {
+                            "supportRFC5988": "true"
+                        }
+                    },
+                    "sink": {
+                        "type": "JsonSink",
+                        "storeSettings": {
+                            "type": "AzureBlobFSWriteSettings"
+                        },
+                        "formatSettings": {
+                            "type": "JsonWriteSettings"
+                        }
+                    },
+                    "enableStaging": false
+                },
+                "inputs": [
+                    {
+                        "referenceName": "DS_MetalsLatest_REST",
+                        "type": "DatasetReference",
+                        "parameters": {
+                            "pApiKey": {
+                                "value": "@activity('GetMetalsApiKey').output.value",
+                                "type": "Expression"
+                            }
+                        }
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "DS_Bronze_Metals_JSON",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "Run_SecondOrbit_Medallion",
+                "type": "DatabricksJob",
+                "dependsOn": [
+                    {
+                        "activity": "Copy_MetalsLatest",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "jobId": "887500756341328"
+                },
+                "linkedServiceName": {
+                    "referenceName": "LS_second_orbit_databricks",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ],
+        "annotations": [],
+        "lastPublishTime": "2026-12-18T11:06:14Z"
+    },
+    "type": "Microsoft.DataFactory/factories/pipelines"
 }
