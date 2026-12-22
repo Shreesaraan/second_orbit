@@ -16,8 +16,7 @@ Intake files arrive through an event trigger. SQL and Metals.Dev ingestion run d
 
 - `adf/` contains reconstructed pipeline, dataset and trigger templates.
 - `databricks/` contains Python notebook source for Bronze to Silver and Silver to Gold.
-- `sql/` contains a reconstructed SQL schema and synthetic seed data.
+- `sql/` contains a reconstructed SQL schema.
 - `sample-data/` contains the original synthetic CSV practice files.
 - `sample-api/` contains synthetic JSON snapshots shaped like Metals.Dev responses.
-- `powerbi/` contains DAX measures and report building notes.
-- `architecture/` and `docs/` contain the architecture diagram, concept preview and runbook.
+- `architecture/` contain the architecture diagram.
