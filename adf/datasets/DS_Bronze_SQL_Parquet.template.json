@@ -1,26 +1,29 @@
 {
-  "name": "DS_Bronze_SQL_Parquet",
-  "properties": {
-    "type": "Parquet",
-    "linkedServiceName": {
-      "referenceName": "LS_second_orbit_electronics",
-      "type": "LinkedServiceReference"
+    "name": "DS_Bronze_SQL_Parquet",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "LS_second_orbit_electronics",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {
+            "pEntityName": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "type": "Parquet",
+        "typeProperties": {
+            "location": {
+                "type": "AzureBlobFSLocation",
+                "folderPath": {
+                    "value": "@concat('sql/',dataset().pEntityName,'/load_date=',formatDateTime(utcnow(),'yyyy-MM-dd'))",
+                    "type": "Expression"
+                },
+                "fileSystem": "bronze"
+            },
+            "compressionCodec": "snappy"
+        },
+        "schema": []
     },
-    "typeProperties": {
-      "location": {
-        "type": "AzureBlobFSLocation",
-        "fileSystem": "bronze",
-        "folderPath": {
-          "value": "@concat('sql/',dataset().pEntityName,'/load_date=',formatDateTime(utcnow(),'yyyy-MM-dd'))",
-          "type": "Expression"
-        }
-      },
-      "compressionCodec": "snappy"
-    },
-    "parameters": {
-      "pEntityName": {
-        "type": "String"
-      }
-    }
-  }
+    "type": "Microsoft.DataFactory/factories/datasets"
 }
