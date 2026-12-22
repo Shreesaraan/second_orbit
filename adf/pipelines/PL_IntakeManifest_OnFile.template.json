@@ -1,43 +1,86 @@
 {
-  "name": "PL_IntakeManifest_OnFile",
-  "properties": {
-    "description": "Pipeline for copying an intake CSV from Landing to Bronze.",
-    "parameters": {
-      "pFileName": { "type": "String" }
-    },
-    "activities": [
-      {
-        "name": "Copy_IntakeManifest",
-        "type": "Copy",
-        "dependsOn": [],
-        "typeProperties": {
-          "source": {
-            "type": "DelimitedTextSource",
-            "storeSettings": { "type": "AzureBlobFSReadSettings", "recursive": false },
-            "formatSettings": { "type": "DelimitedTextReadSettings" }
-          },
-          "sink": {
-            "type": "DelimitedTextSink",
-            "storeSettings": { "type": "AzureBlobFSWriteSettings" },
-            "formatSettings": { "type": "DelimitedTextWriteSettings" }
-          },
-          "enableStaging": false
-        },
-        "inputs": [
-          {
-            "referenceName": "DS_IntakeManifest_CSV",
-            "type": "DatasetReference",
-            "parameters": { "pFileName": { "value": "@pipeline().parameters.pFileName", "type": "Expression" } }
-          }
+    "name": "PL_IntakeManifest_OnFile",
+    "properties": {
+        "activities": [
+            {
+                "name": "Copy_landing_to_bronze",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "DelimitedTextSource",
+                        "storeSettings": {
+                            "type": "AzureBlobFSReadSettings",
+                            "recursive": true,
+                            "wildcardFileName": "*",
+                            "enablePartitionDiscovery": false
+                        },
+                        "formatSettings": {
+                            "type": "DelimitedTextReadSettings"
+                        }
+                    },
+                    "sink": {
+                        "type": "DelimitedTextSink",
+                        "storeSettings": {
+                            "type": "AzureBlobFSWriteSettings"
+                        },
+                        "formatSettings": {
+                            "type": "DelimitedTextWriteSettings",
+                            "quoteAllText": true,
+                            "fileExtension": ".txt"
+                        }
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "DS_IntakeManifest_CSV",
+                        "type": "DatasetReference",
+                        "parameters": {
+                            "pFileName": {
+                                "value": "@pipeline().parameters.pFileName",
+                                "type": "Expression"
+                            }
+                        }
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "DS_Bronze_Intake_CSV",
+                        "type": "DatasetReference",
+                        "parameters": {
+                            "pFileName": {
+                                "value": "@pipeline().parameters.pFileName",
+                                "type": "Expression"
+                            }
+                        }
+                    }
+                ]
+            }
         ],
-        "outputs": [
-          {
-            "referenceName": "DS_Bronze_Intake_CSV",
-            "type": "DatasetReference",
-            "parameters": { "pFileName": { "value": "@pipeline().parameters.pFileName", "type": "Expression" } }
-          }
-        ]
-      }
-    ]
-  }
+        "parameters": {
+            "pFileName": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "lastPublishTime": "2026-12-17T04:08:11Z"
+    },
+    "type": "Microsoft.DataFactory/factories/pipelines"
 }
