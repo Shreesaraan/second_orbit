@@ -2,7 +2,7 @@
 
 An electronics recovery analytics portfolio project using Azure Data Factory, ADLS Gen2, Azure Databricks and Power BI.
 
-![Recovery Operations Dashboard](dashboard/report.jpg)
+![Recovery Operations Dashboard](dashboard/report.jpeg)
 
 Power BI Recovery Operations Dashboard screenshot. The repository includes synthetic sample data for demonstration.
 
