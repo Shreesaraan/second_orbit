@@ -1,0 +1,80 @@
+{
+  "name": "PL_Scheduled_SQL_API_Daily",
+  "properties": {
+    "description": "Portfolio template. Replace the API and Databricks activities with the published ADF definitions before deployment. The API credential retrieval activity is intentionally omitted.",
+    "activities": [
+      {
+        "name": "Copy_DeviceInspection",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": { "retry": 2, "retryIntervalInSeconds": 120 },
+        "typeProperties": {
+          "source": { "type": "AzureSqlSource" },
+          "sink": { "type": "ParquetSink", "storeSettings": { "type": "AzureBlobFSWriteSettings" } },
+          "enableStaging": false
+        },
+        "inputs": [{ "referenceName": "DS_DeviceInspection_SQL", "type": "DatasetReference" }],
+        "outputs": [{
+          "referenceName": "DS_Bronze_SQL_Parquet",
+          "type": "DatasetReference",
+          "parameters": { "pEntityName": "device_inspection" }
+        }]
+      },
+      {
+        "name": "Copy_WorkOrder",
+        "type": "Copy",
+        "dependsOn": [{ "activity": "Copy_DeviceInspection", "dependencyConditions": ["Succeeded"] }],
+        "policy": { "retry": 2, "retryIntervalInSeconds": 120 },
+        "typeProperties": {
+          "source": { "type": "AzureSqlSource" },
+          "sink": { "type": "ParquetSink", "storeSettings": { "type": "AzureBlobFSWriteSettings" } },
+          "enableStaging": false
+        },
+        "inputs": [{ "referenceName": "DS_WorkOrder_SQL", "type": "DatasetReference" }],
+        "outputs": [{
+          "referenceName": "DS_Bronze_SQL_Parquet",
+          "type": "DatasetReference",
+          "parameters": { "pEntityName": "work_order" }
+        }]
+      },
+      {
+        "name": "Copy_RecoveredPart",
+        "type": "Copy",
+        "dependsOn": [{ "activity": "Copy_WorkOrder", "dependencyConditions": ["Succeeded"] }],
+        "policy": { "retry": 2, "retryIntervalInSeconds": 120 },
+        "typeProperties": {
+          "source": { "type": "AzureSqlSource" },
+          "sink": { "type": "ParquetSink", "storeSettings": { "type": "AzureBlobFSWriteSettings" } },
+          "enableStaging": false
+        },
+        "inputs": [{ "referenceName": "DS_RecoveredPart_SQL", "type": "DatasetReference" }],
+        "outputs": [{
+          "referenceName": "DS_Bronze_SQL_Parquet",
+          "type": "DatasetReference",
+          "parameters": { "pEntityName": "recovered_part" }
+        }]
+      },
+      {
+        "name": "Copy_MetalsLatest",
+        "type": "Copy",
+        "description": "Placeholder. Replace with the exported API copy activity and its dependencies.",
+        "dependsOn": [{ "activity": "Copy_RecoveredPart", "dependencyConditions": ["Succeeded"] }],
+        "typeProperties": {
+          "source": { "type": "RestSource" },
+          "sink": { "type": "JsonSink", "storeSettings": { "type": "AzureBlobFSWriteSettings" } },
+          "enableStaging": false
+        },
+        "inputs": [{ "referenceName": "DS_MetalsLatest_REST", "type": "DatasetReference" }],
+        "outputs": [{ "referenceName": "DS_Bronze_Metals_JSON", "type": "DatasetReference" }]
+      },
+      {
+        "name": "Run_SecondOrbit_Medallion",
+        "type": "DatabricksJob",
+        "description": "Placeholder. Replace with the exported Databricks Job activity.",
+        "dependsOn": [{ "activity": "Copy_MetalsLatest", "dependencyConditions": ["Succeeded"] }],
+        "linkedServiceName": { "referenceName": "REPLACE_WITH_EXPORTED_LINKED_SERVICE", "type": "LinkedServiceReference" },
+        "typeProperties": { "jobID": "REPLACE_WITH_JOB_ID" }
+      }
+    ]
+  }
+}

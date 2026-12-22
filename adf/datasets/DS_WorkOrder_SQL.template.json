@@ -1,0 +1,14 @@
+{
+  "name": "DS_WorkOrder_SQL",
+  "properties": {
+    "type": "AzureSqlTable",
+    "linkedServiceName": {
+      "referenceName": "LS_SecondOrbit_SQL",
+      "type": "LinkedServiceReference"
+    },
+    "typeProperties": {
+      "schema": "dbo",
+      "table": "work_order"
+    }
+  }
+}

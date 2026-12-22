@@ -1,0 +1,29 @@
+{
+  "name": "DS_Bronze_Intake_CSV",
+  "properties": {
+    "type": "DelimitedText",
+    "linkedServiceName": {
+      "referenceName": "LS_second_orbit_electronics",
+      "type": "LinkedServiceReference"
+    },
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileSystem": "bronze",
+        "folderPath": "intake/device-intake",
+        "fileName": {
+          "value": "@dataset().pFileName",
+          "type": "Expression"
+        }
+      },
+      "columnDelimiter": ",",
+      "firstRowAsHeader": true,
+      "encodingName": "UTF-8"
+    },
+    "parameters": {
+      "pFileName": {
+        "type": "String"
+      }
+    }
+  }
+}

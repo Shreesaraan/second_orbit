@@ -1,0 +1,23 @@
+{
+  "status": "success",
+  "currency": "USD",
+  "unit": "mt",
+  "metals": {
+    "gold": 135000000,
+    "silver": 1550000,
+    "platinum": 40000000,
+    "palladium": 35000000,
+    "copper": 8691.1,
+    "aluminum": 2483.2,
+    "lead": 2010,
+    "nickel": 15800,
+    "zinc": 2900
+  },
+  "currencies": {
+    "USD": 1
+  },
+  "timestamps": {
+    "metal": "2026-12-15T00:00:00Z",
+    "currency": "2026-12-15T00:00:00Z"
+  }
+}

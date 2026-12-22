@@ -1,0 +1,43 @@
+{
+  "name": "PL_IntakeManifest_OnFile",
+  "properties": {
+    "description": "Portfolio template for copying an intake CSV from Landing to Bronze. Compare with the published ADF definition.",
+    "parameters": {
+      "pFileName": { "type": "String" }
+    },
+    "activities": [
+      {
+        "name": "Copy_IntakeManifest",
+        "type": "Copy",
+        "dependsOn": [],
+        "typeProperties": {
+          "source": {
+            "type": "DelimitedTextSource",
+            "storeSettings": { "type": "AzureBlobFSReadSettings", "recursive": false },
+            "formatSettings": { "type": "DelimitedTextReadSettings" }
+          },
+          "sink": {
+            "type": "DelimitedTextSink",
+            "storeSettings": { "type": "AzureBlobFSWriteSettings" },
+            "formatSettings": { "type": "DelimitedTextWriteSettings" }
+          },
+          "enableStaging": false
+        },
+        "inputs": [
+          {
+            "referenceName": "DS_IntakeManifest_CSV",
+            "type": "DatasetReference",
+            "parameters": { "pFileName": { "value": "@pipeline().parameters.pFileName", "type": "Expression" } }
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "DS_Bronze_Intake_CSV",
+            "type": "DatasetReference",
+            "parameters": { "pFileName": { "value": "@pipeline().parameters.pFileName", "type": "Expression" } }
+          }
+        ]
+      }
+    ]
+  }
+}

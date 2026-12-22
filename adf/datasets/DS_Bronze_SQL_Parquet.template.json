@@ -1,0 +1,26 @@
+{
+  "name": "DS_Bronze_SQL_Parquet",
+  "properties": {
+    "type": "Parquet",
+    "linkedServiceName": {
+      "referenceName": "LS_second_orbit_electronics",
+      "type": "LinkedServiceReference"
+    },
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileSystem": "bronze",
+        "folderPath": {
+          "value": "@concat('sql/',dataset().pEntityName,'/load_date=',formatDateTime(utcnow(),'yyyy-MM-dd'))",
+          "type": "Expression"
+        }
+      },
+      "compressionCodec": "snappy"
+    },
+    "parameters": {
+      "pEntityName": {
+        "type": "String"
+      }
+    }
+  }
+}

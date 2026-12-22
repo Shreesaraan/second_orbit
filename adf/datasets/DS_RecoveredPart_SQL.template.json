@@ -1,0 +1,14 @@
+{
+  "name": "DS_RecoveredPart_SQL",
+  "properties": {
+    "type": "AzureSqlTable",
+    "linkedServiceName": {
+      "referenceName": "LS_SecondOrbit_SQL",
+      "type": "LinkedServiceReference"
+    },
+    "typeProperties": {
+      "schema": "dbo",
+      "table": "recovered_part"
+    }
+  }
+}

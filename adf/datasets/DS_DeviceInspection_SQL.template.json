@@ -1,0 +1,14 @@
+{
+  "name": "DS_DeviceInspection_SQL",
+  "properties": {
+    "type": "AzureSqlTable",
+    "linkedServiceName": {
+      "referenceName": "LS_SecondOrbit_SQL",
+      "type": "LinkedServiceReference"
+    },
+    "typeProperties": {
+      "schema": "dbo",
+      "table": "device_inspection"
+    }
+  }
+}

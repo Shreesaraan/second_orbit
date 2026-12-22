@@ -1,0 +1,31 @@
+{
+  "name": "TR_Daily_SQL_Metals_UTC",
+  "properties": {
+    "type": "ScheduleTrigger",
+    "runtimeState": "Stopped",
+    "pipelines": [
+      {
+        "pipelineReference": {
+          "referenceName": "PL_Scheduled_SQL_API_Daily",
+          "type": "PipelineReference"
+        }
+      }
+    ],
+    "typeProperties": {
+      "recurrence": {
+        "frequency": "Day",
+        "interval": 1,
+        "timeZone": "UTC",
+        "startTime": "2026-12-23T00:00:00Z",
+        "schedule": {
+          "hours": [
+            0
+          ],
+          "minutes": [
+            0
+          ]
+        }
+      }
+    }
+  }
+}

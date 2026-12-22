@@ -1,0 +1,13 @@
+{
+  "name": "DS_MetalsLatest_REST",
+  "properties": {
+    "type": "RestResource",
+    "linkedServiceName": {
+      "referenceName": "REPLACE_WITH_REST_LINKED_SERVICE",
+      "type": "LinkedServiceReference"
+    },
+    "typeProperties": {
+      "relativeUrl": "latest"
+    }
+  }
+}
