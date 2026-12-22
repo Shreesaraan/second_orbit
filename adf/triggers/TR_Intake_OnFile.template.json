@@ -1,27 +1,28 @@
 {
-  "name": "TR_Intake_OnFile",
-  "properties": {
-    "type": "BlobEventsTrigger",
-    "runtimeState": "Stopped",
-    "pipelines": [
-      {
-        "pipelineReference": {
-          "referenceName": "PL_IntakeManifest_OnFile",
-          "type": "PipelineReference"
-        },
-        "parameters": {
-          "pFileName": "@triggerBody().fileName"
+    "name": "TR_Landing_to_Bronze",
+    "properties": {
+        "annotations": [],
+        "runtimeState": "Started",
+        "pipelines": [
+            {
+                "pipelineReference": {
+                    "referenceName": "PL_IntakeManifest_OnFile",
+                    "type": "PipelineReference"
+                },
+                "parameters": {
+                    "pFileName": "@triggerBody().fileName"
+                }
+            }
+        ],
+        "type": "BlobEventsTrigger",
+        "typeProperties": {
+            "blobPathBeginsWith": "/landing/blobs/device-intake/",
+            "blobPathEndsWith": ".csv",
+            "ignoreEmptyBlobs": true,
+            "scope": "/subscriptions/73472366-e170-42f7-b811-6274597c1b2f/resourceGroups/rg-second-orbit-electronics/providers/Microsoft.Storage/storageAccounts/adls2orbitelec",
+            "events": [
+                "Microsoft.Storage.BlobCreated"
+            ]
         }
-      }
-    ],
-    "typeProperties": {
-      "blobPathBeginsWith": "/landing/blobs/device-intake/",
-      "blobPathEndsWith": ".csv",
-      "scope": "REPLACE_WITH_STORAGE_ACCOUNT_RESOURCE_ID",
-      "events": [
-        "Microsoft.Storage.BlobCreated"
-      ],
-      "ignoreEmptyBlobs": true
     }
-  }
 }
