@@ -1,14 +1,63 @@
 {
-  "name": "DS_RecoveredPart_SQL",
-  "properties": {
-    "type": "AzureSqlTable",
-    "linkedServiceName": {
-      "referenceName": "LS_SecondOrbit_SQL",
-      "type": "LinkedServiceReference"
+    "name": "DS_RecoveredPart_SQL",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "LS_SecondOrbit_SQL",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [
+            {
+                "name": "recovered_part_id",
+                "type": "varchar"
+            },
+            {
+                "name": "device_id",
+                "type": "varchar"
+            },
+            {
+                "name": "work_order_id",
+                "type": "varchar"
+            },
+            {
+                "name": "part_type",
+                "type": "varchar"
+            },
+            {
+                "name": "part_condition",
+                "type": "varchar"
+            },
+            {
+                "name": "material_code",
+                "type": "varchar"
+            },
+            {
+                "name": "quantity",
+                "type": "int",
+                "precision": 10
+            },
+            {
+                "name": "weight_kg",
+                "type": "decimal",
+                "precision": 10,
+                "scale": 3
+            },
+            {
+                "name": "recovered_at",
+                "type": "datetime2",
+                "scale": 0
+            },
+            {
+                "name": "updated_at",
+                "type": "datetime2",
+                "scale": 0
+            }
+        ],
+        "typeProperties": {
+            "schema": "dbo",
+            "table": "recovered_part"
+        }
     },
-    "typeProperties": {
-      "schema": "dbo",
-      "table": "recovered_part"
-    }
-  }
+    "type": "Microsoft.DataFactory/factories/datasets"
 }
