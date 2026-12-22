@@ -1,14 +1,17 @@
 {
-  "name": "DS_WorkOrder_SQL",
-  "properties": {
-    "type": "AzureSqlTable",
-    "linkedServiceName": {
-      "referenceName": "LS_SecondOrbit_SQL",
-      "type": "LinkedServiceReference"
+    "name": "DS_WorkOrder_SQL",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "LS_SecondOrbit_SQL",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [],
+        "typeProperties": {
+            "schema": "dbo",
+            "table": "work_order"
+        }
     },
-    "typeProperties": {
-      "schema": "dbo",
-      "table": "work_order"
-    }
-  }
+    "type": "Microsoft.DataFactory/factories/datasets"
 }
